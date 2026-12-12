@@ -1,0 +1,26 @@
+name: Wisecow CI pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Login to DockerHub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build Docker image
+        run: docker build -t abdulrky/wisecow:${{ github.sha }} .
+
+      - name: Push Doceker image
+        run: docker push abdulrky/wisecow:${{ github.sha }}
