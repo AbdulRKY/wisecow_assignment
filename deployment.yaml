@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: wisecow
-          image: abdulrky/wisecow:40b2b306e6966da8c962842e74d994db7c48ba86
+          image: abdulrky/wisecow:4f6264639b8ee0a5ae03856f4c4697cd3111c804
           ports:
             - containerPort: 4499
     
