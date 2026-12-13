@@ -15,7 +15,7 @@ spec:
       containers:
         - name: wisecow
 
-          image: abdulrky/wisecow:b382d5ffcd8af6dd32158b5b2217a8924619db23
+          image: abdulrky/wisecow:54ecbfaba3ad2d9074fa13eaf0631a9a0c885b2a
           imagePullPolicy: IfNotPresent
 
           ports:
@@ -68,7 +68,7 @@ spec:
 #     spec:
 #       containers:
 #         - name: wisecow
-#           image: abdulrky/wisecow:4f6264639b8ee0a5ae03856f4c4697cd3111c804
+#           image: abdulrky/wisecow:54ecbfaba3ad2d9074fa13eaf0631a9a0c885b2a
 #           ports:
 #             - containerPort: 4499
     
