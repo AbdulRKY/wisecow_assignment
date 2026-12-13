@@ -22,5 +22,17 @@ jobs:
       - name: Build Docker image
         run: docker build -t abdulrky/wisecow:${{ github.sha }} .
 
-      - name: Push Doceker image
+      - name: Push Docker image
         run: docker push abdulrky/wisecow:${{ github.sha }}
+
+      - name: Update Kubernetes deployment
+        run: |
+          sed -i "s|image: abdulrky/wisecow:${{ github.sha }}|" deployment.yaml
+
+      - name: Commit and push deployment changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add deployment.yaml
+          git commit -m "Update Wisecow image tag"
+          git push origin main
