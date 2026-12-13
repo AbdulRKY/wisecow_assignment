@@ -27,7 +27,7 @@ jobs:
 
       - name: Update Kubernetes deployment
         run: |
-          sed -i "s|image: abdulrky/wisecow:${{ github.sha }}|" deployment.yaml
+          sed -i "s|image: abdulrky/wisecow:.*|image: abdulrky/wisecow:${{ github.sha}}|" deployment.yaml
 
       - name: Commit and push deployment changes
         run: |
