@@ -1,25 +1,74 @@
 apiVersion: apps/v1
 kind: Deployment
-
 metadata:
   name: wisecow-deployment
-
 spec:
   replicas: 1
-
   selector:
     matchLabels:
       app: wisecow
-
   template:
     metadata:
       labels:
         app: wisecow
-    
     spec:
       containers:
         - name: wisecow
+
           image: abdulrky/wisecow:b382d5ffcd8af6dd32158b5b2217a8924619db23
+          imagePullPolicy: IfNotPresent
+
           ports:
             - containerPort: 4499
+
+        - name: nginx
+          image: nginx:stable
+          ports:
+            - containerPort: 8443
+          volumeMounts:
+            - name: nginx-config
+              mountPath: /etc/nginx/nginx.conf
+              subPath: nginx.conf
+              readOnly: true
+
+            - name: tls-secret
+              mountPath: /etc/nginx/tls
+              readOnly: true
+
+      volumes:
+        - name: nginx-config
+          configMap:
+            name: wisecow-nginx-config
+
+        - name: tls-secret
+          secret:
+            secretName: wisecow-tls
+
+
+
+
+# apiVersion: apps/v1
+# kind: Deployment
+
+# metadata:
+#   name: wisecow-deployment
+
+# spec:
+#   replicas: 1
+
+#   selector:
+#     matchLabels:
+#       app: wisecow
+
+#   template:
+#     metadata:
+#       labels:
+#         app: wisecow
+    
+#     spec:
+#       containers:
+#         - name: wisecow
+#           image: abdulrky/wisecow:4f6264639b8ee0a5ae03856f4c4697cd3111c804
+#           ports:
+#             - containerPort: 4499
     
