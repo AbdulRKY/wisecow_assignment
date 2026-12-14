@@ -1,0 +1,11 @@
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+
+# Environment files
+*.env
+
+# Editor backup files
+*~
